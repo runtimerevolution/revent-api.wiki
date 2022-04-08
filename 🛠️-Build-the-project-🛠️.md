@@ -70,9 +70,9 @@ Now that we have all the tools installed, let's follow the steps:
         poetry env info --path
         ```
 
-- Copy this path and if your are using vscode, go to settings and search for python interpreter  
-    Now select to use a specific path and use the one you just copied  
-    Press Enter and you'r done! Now vscode will use this one.
+    - Copy this path and if your are using vscode, go to settings and search for python interpreter  
+      Now select to use a specific path and use the one you just copied  
+      Press Enter and you'r done! Now vscode will use this one.
 
   9. Add .envrc and .direnv to your .gitignore file
 
