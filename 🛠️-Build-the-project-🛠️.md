@@ -77,17 +77,17 @@ Now that we have all the tools installed, let's follow the steps:
 
   10. Install the packages:
 
-    ```bash
-    poetry add Django
-    ```
+      ```bash
+      poetry add Django
+      ```
 
-    ```bash
-    poetry add strawberry-graphql
-    ```
+      ```bash
+      poetry add strawberry-graphql
+      ```
 
-    ```bash
-    poetry add django-environ
-    ```
+      ```bash
+      poetry add django-environ
+      ```
 
 And so on... notice that the last package we installed is one that will allow us to use .env files to hide our secrets!
 
