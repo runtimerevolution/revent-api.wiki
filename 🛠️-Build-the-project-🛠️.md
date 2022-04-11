@@ -58,7 +58,7 @@ Now that we have all the tools installed, let's follow the steps:
 
   `layout pyenv <version>`
 
-  Just change the "version" to your python version. Now everytime you change .envrc file you will have to allow this change:
+  Just change the "version" to your python version. Everytime you change .envrc file you will have to allow this change:
 
   `direnv allow`
 
@@ -70,33 +70,87 @@ Now that we have all the tools installed, let's follow the steps:
         poetry env info --path
         ```
 
- Copy this path and if your are using vscode, go to settings and search for python interpreter.
- Now select to use a specific path and use the one you just copied. Press Enter and you'r done! Now vscode will use this one.
+ Copy this path, add in the end of it /bin/python and if your are using vscode, go to settings and search for python interpreter.
+ Now select to use a specific path and use the one you just copy. Press Enter and you'r done! Now vscode will use this one.
 
   9. Add .envrc and .direnv to your .gitignore file
 
-  10. Install the packages:
+  10.  Install the packages:
 
-      ```bash
-      poetry add Django
-      ```
+        ```bash
+        poetry add Django
+        ```
 
-      ```bash
-      poetry add strawberry-graphql
-      ```
+        ```bash
+        poetry add strawberry-graphql
+        ```
 
-      ```bash
-      poetry add django-environ
-      ```
+        ```bash
+        poetry add isort
+        ```
+
+        ```bash
+        poetry add django-environ
+        ```
 
 And so on... notice that the last package we installed is one that will allow us to use .env files to hide our secrets!
 
   11. Create the django app:
 
       ```bash
-      django-admin startproject <name> .
+      django-admin startproject <name_of_project> .
       ```
 
 You shuld now have a folder with the name you choosed and a manage.py at the same level of other configuration files we created so far.
 
-  12. Startapp e Dockerfile
+  12. Create your .env file and place your SECRET_KEY from project settings in there using [django-environ](https://django-environ.readthedocs.io/en/latest/)
+
+      - On settings.py:
+
+        - `import environ`
+
+        - `import os`
+
+        - `env = environ.Env()`
+
+        - `BASE_DIR = Path(__file__).resolve().parent.parent`
+
+        - `environ.Env.read_env(os.path.join(BASE_DIR, '.env'))`
+
+        - SECRET_KEY should now look like this: `SECRET_KEY = env('SECRET_KEY')`
+
+      - On your .env file you just save the same you had on settings:
+
+        - Example: `SECRET_KEY='django-insecure-+*(rklewjnr(klwnr0a70=ju^z)6$nujmo213po12341'`
+
+      - add .env to your .gitignore file
+
+  13. Start your django app Startapp
+
+      - python manage.py startapp <name_of_app>
+
+  14. Create a view on your app that looks like this:
+
+      - The import: `from django.http import HttpResponse`
+
+      - The method: `def hello(request):`
+
+      - The return on the method:  `return HttpResponse("Hello Runtime")`
+
+  15. On your project folder, go to urls.py and add this:
+
+        - First the import: `from <appname> import views`
+
+        - On urlpatterns add: `path('', views.hello, name='hello')`
+
+  16. Now we can run the app and see a "Hello Runtime" already!
+
+        - On settings.py add `'*'` to your allowed hosts.
+
+        - Run: `python manage.py runserver`
+
+        - Go to your browser and check the link provided by the command above.
+
+  17. Create a file called Makefile and add this command plus future commands there. Check example [here](https://makefiletutorial.com/).
+
+  18. Docker
