@@ -339,4 +339,10 @@ Now that we have all the tools installed, let's follow the steps:
           git push heroku <ourBranchName>:main
           ```
 
+      8. Now we can view it by using:
+
+          ```bash
+          heroku open
+          ```
+
   22. Alright now you have your project setup done, we did build an image for docker and deploy on heroku! Go start coding and have fun :)
